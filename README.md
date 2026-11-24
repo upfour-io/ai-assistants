@@ -1,0 +1,96 @@
+# up4 for AI assistants
+
+[up4](https://upfour.io) is an uptime monitoring service. This repository connects AI assistants to it:
+
+- **Skill** (`skills/up4`): teaches an assistant two workflows over the up4 REST API, "Monitor this project" (read a repository, create monitors and scheduled-job check-ins) and "Check after the deploy" (run an immediate check, compare it with the incident, record the finding). It also answers read-only questions about your account.
+- **MCP server** at `https://app.upfour.io/mcp`: tools and prompts for assistants that speak the Model Context Protocol.
+- **Claude Code plugin**: the skill, the MCP configuration and the `/up4:status` command in one install.
+
+The MCP server asks you to sign in with your up4 account (Claude, ChatGPT and Codex do this with the server URL alone); a key is the alternative for clients without sign-in. The skill works over the REST API with a key you create yourself. Each can do only what you allowed: the access chosen when you signed in, or the key's scopes.
+
+## API key (skill, and clients without sign-in)
+
+In up4, open **Settings > API tokens** and create a key (it starts with `pls_`).
+
+- Questions only: a read-only key.
+- Monitor a project: scopes `monitor.write` and `heartbeat.write`.
+- Check after a deploy: `monitor.write` and `incident.insight.write`.
+- Do not grant `monitor.delete` or `status_page.write`.
+
+Put the key in the environment, never in a repository:
+
+```bash
+export UP4_API_KEY=pls_...
+```
+
+## Install the skill
+
+**Claude Code (plugin, includes the MCP server):**
+
+```text
+/plugin marketplace add upfour-io/ai-assistants
+/plugin install up4@up4
+```
+
+Start Claude Code and sign in to up4 with `/mcp`. The skill calls the REST API and needs `UP4_API_KEY` set. `/up4:status` shows what is happening; `/up4:status deploy <monitor>` checks a monitor after a deploy.
+
+**Other assistants:** copy the folder `skills/up4` to where your assistant reads Agent Skills (for example `~/.claude/skills/up4` or `.claude/skills/up4` in a project). The skill is plain Markdown in the [Agent Skills](https://agentskills.io) format.
+
+## Connect the MCP server
+
+URL `https://app.upfour.io/mcp`, streamable HTTP. Clients that support OAuth sign in with this URL alone; you choose read only or read and write on the up4 consent page and can remove the connection under **Settings > Connected AI assistants**. Owners and admins can switch assistant access off for the whole Company there. For clients without sign-in, send the key as `Authorization: Bearer <your key>`.
+
+Claude Code (sign in with `/mcp` in a session):
+
+```bash
+claude mcp add --transport http up4 https://app.upfour.io/mcp
+```
+
+Claude Code with a key:
+
+```bash
+claude mcp add --transport http up4 https://app.upfour.io/mcp \
+  --header "Authorization: Bearer $UP4_API_KEY"
+```
+
+Cursor (`.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "up4": {
+      "url": "https://app.upfour.io/mcp",
+      "headers": { "Authorization": "Bearer ${env:UP4_API_KEY}" }
+    }
+  }
+}
+```
+
+VS Code (`.vscode/mcp.json`):
+
+```json
+{
+  "inputs": [
+    { "type": "promptString", "id": "up4-key", "description": "up4 API key", "password": true }
+  ],
+  "servers": {
+    "up4": {
+      "type": "http",
+      "url": "https://app.upfour.io/mcp",
+      "headers": { "Authorization": "Bearer ${input:up4-key}" }
+    }
+  }
+}
+```
+
+The server lists only the tools your key may use. No tool deletes anything, publishes a status page update or notifies anyone.
+
+## Documentation
+
+- Setup guide: https://upfour.io/docs/api/connect-an-agent
+- Developer docs as one file: https://upfour.io/docs/api/llms-full.txt
+- OpenAPI: https://upfour.io/api/openapi.json
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE).

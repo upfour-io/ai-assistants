@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "up4": {
+      "type": "http",
+      "url": "https://app.upfour.io/mcp"
+    }
+  }
+}

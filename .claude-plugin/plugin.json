@@ -1,7 +1,7 @@
 {
   "name": "up4",
   "displayName": "up4",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "up4 uptime monitoring for Claude Code: a skill for setting up monitors and checking after a deploy, the up4 MCP server and the /up4:status command.",
   "author": {
     "name": "das up4-Team",

@@ -1,16 +1,16 @@
-# up4 for AI assistants
+# upfour for AI assistants
 
-[up4](https://upfour.io) is an uptime monitoring service. This repository connects AI assistants to it:
+[upfour](https://upfour.io) (up4 for short) is an uptime monitoring service. This repository connects AI assistants to it:
 
-- **Skill** (`skills/up4`): teaches an assistant two workflows over the up4 REST API, "Monitor this project" (read a repository, create monitors and scheduled-job check-ins) and "Check after the deploy" (run an immediate check, compare it with the incident, record the finding). It also answers read-only questions about your account.
+- **Skill** (`skills/up4`): teaches an assistant two workflows over the upfour REST API, "Monitor this project" (read a repository, create monitors and scheduled-job check-ins) and "Check after the deploy" (run an immediate check, compare it with the incident, record the finding). It also answers read-only questions about your account.
 - **MCP server** at `https://app.upfour.io/mcp`: tools and prompts for assistants that speak the Model Context Protocol.
 - **Claude Code plugin**: the skill, the MCP configuration and the `/up4:status` command in one install.
 
-The MCP server asks you to sign in with your up4 account (Claude, ChatGPT and Codex do this with the server URL alone); a key is the alternative for clients without sign-in. The skill works over the REST API with a key you create yourself. Each can do only what you allowed: the access chosen when you signed in, or the key's scopes.
+The MCP server asks you to sign in with your upfour account (Claude, ChatGPT and Codex do this with the server URL alone); a key is the alternative for clients without sign-in. The skill in this repository works over the REST API with a key you create yourself. Each can do only what you allowed: the access chosen when you signed in, or the key's scopes.
 
 ## API key (skill, and clients without sign-in)
 
-In up4, open **Settings > API tokens** and create a key (it starts with `pls_`).
+In upfour, open **Settings > API tokens** and create a key (it starts with `pls_`).
 
 - Questions only: a read-only key.
 - Monitor a project: scopes `monitor.write` and `heartbeat.write`.
@@ -32,13 +32,15 @@ export UP4_API_KEY=pls_...
 /plugin install up4@up4
 ```
 
-Start Claude Code and sign in to up4 with `/mcp`. The skill calls the REST API and needs `UP4_API_KEY` set. `/up4:status` shows what is happening; `/up4:status deploy <monitor>` checks a monitor after a deploy.
+Start Claude Code and sign in to upfour with `/mcp`. The skill calls the REST API and needs `UP4_API_KEY` set. `/up4:status` shows what is happening; `/up4:status deploy <monitor>` checks a monitor after a deploy.
 
 **Other assistants:** copy the folder `skills/up4` to where your assistant reads Agent Skills (for example `~/.claude/skills/up4` or `.claude/skills/up4` in a project). The skill is plain Markdown in the [Agent Skills](https://agentskills.io) format.
 
+**From the MCP server:** Claude loads the skill from the server once it is connected (see below), nothing to install: in chats on claude.ai and in Claude Desktop (neither app lists it as of November 2026), and in Claude Code 2.1.331 or later. That edition works through the server's tools, so it needs no key of its own. The tools cannot create scheduled jobs; you create those in the app. Skills from MCP servers are in public beta at Anthropic, on by default on the Pro, Max and Ultra plans; on a Team plan, an Owner turns on **Skills over MCP** first. Where they do not load, for example in `claude -p` or from a connector in the Code tab of Claude Desktop, use the plugin or the folder.
+
 ## Connect the MCP server
 
-URL `https://app.upfour.io/mcp`, streamable HTTP. Clients that support OAuth sign in with this URL alone; you choose read only or read and write on the up4 consent page and can remove the connection under **Settings > Connected AI assistants**. Owners and admins can switch assistant access off for the whole Company there. For clients without sign-in, send the key as `Authorization: Bearer <your key>`.
+URL `https://app.upfour.io/mcp`, streamable HTTP. Clients that support OAuth sign in with this URL alone; you choose read only or read and write on the upfour consent page and can remove the connection under **Settings > Connected AI assistants**. Owners and admins can switch assistant access off for the whole Company there. For clients without sign-in, send the key as `Authorization: Bearer <your key>`.
 
 Claude Code (sign in with `/mcp` in a session):
 
@@ -71,7 +73,7 @@ VS Code (`.vscode/mcp.json`):
 ```json
 {
   "inputs": [
-    { "type": "promptString", "id": "up4-key", "description": "up4 API key", "password": true }
+    { "type": "promptString", "id": "up4-key", "description": "upfour API key", "password": true }
   ],
   "servers": {
     "up4": {

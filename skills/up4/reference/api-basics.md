@@ -1,4 +1,4 @@
-# up4 API basics
+# upfour API basics
 
 Source of truth: https://upfour.io/api/openapi.json. Every route below is part of the public API.
 

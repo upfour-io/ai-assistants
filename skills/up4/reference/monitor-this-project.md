@@ -56,7 +56,7 @@ Interval is the schedule, grace is the allowed lateness. The response contains `
 
 ## 5. Add the check-in to the job
 
-A successful run requests `GET https://app.upfour.io/v1/heartbeat/<slug>`. Ping only after the work succeeded, so a failing job stays silent and up4 alerts. Shell example:
+A successful run requests `GET https://app.upfour.io/v1/heartbeat/<slug>`. Ping only after the work succeeded, so a failing job stays silent and upfour alerts. Shell example:
 
 ```bash
 curl -fsS --max-time 10 --retry 3 https://app.upfour.io/v1/heartbeat/<slug>

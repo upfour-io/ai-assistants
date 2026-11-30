@@ -1,15 +1,15 @@
 {
   "name": "up4",
-  "displayName": "up4",
-  "version": "1.0.1",
-  "description": "up4 uptime monitoring for Claude Code: a skill for setting up monitors and checking after a deploy, the up4 MCP server and the /up4:status command.",
+  "displayName": "upfour",
+  "version": "1.0.2",
+  "description": "upfour (up4 for short) uptime monitoring for Claude Code: a skill for setting up monitors and checking after a deploy, the upfour MCP server and the /up4:status command.",
   "author": {
-    "name": "das up4-Team",
+    "name": "das upfour-Team",
     "url": "https://upfour.io"
   },
   "homepage": "https://upfour.io/docs/api/connect-an-agent",
   "repository": "https://github.com/upfour-io/ai-assistants",
   "license": "Apache-2.0",
   "privacyPolicyUrl": "https://upfour.io/privacy",
-  "keywords": ["uptime", "monitoring", "mcp", "up4"]
+  "keywords": ["uptime", "monitoring", "mcp", "upfour", "up4"]
 }

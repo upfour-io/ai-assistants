@@ -1,15 +1,15 @@
 {
   "name": "up4",
-  "description": "up4 uptime monitoring for AI assistants",
+  "description": "upfour uptime monitoring for AI assistants",
   "owner": {
-    "name": "das up4-Team",
+    "name": "das upfour-Team",
     "url": "https://upfour.io"
   },
   "plugins": [
     {
       "name": "up4",
       "source": "./",
-      "description": "Skill, MCP server and /up4:status command for up4 uptime monitoring",
+      "description": "Skill, MCP server and /up4:status command for upfour uptime monitoring",
       "license": "Apache-2.0"
     }
   ]

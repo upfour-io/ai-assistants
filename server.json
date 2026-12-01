@@ -4,6 +4,13 @@
   "title": "upfour",
   "description": "Uptime monitoring: check monitors, incidents and scheduled jobs, run checks after a deploy.",
   "websiteUrl": "https://upfour.io/docs/api/connect-an-agent",
+  "icons": [
+    {
+      "src": "https://upfour.io/brand/up4-icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "version": "1.0.0",
   "remotes": [
     {

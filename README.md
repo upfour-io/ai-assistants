@@ -36,7 +36,7 @@ Start Claude Code and sign in to upfour with `/mcp`. The skill calls the REST AP
 
 **Other assistants:** copy the folder `skills/up4` to where your assistant reads Agent Skills (for example `~/.claude/skills/up4` or `.claude/skills/up4` in a project). The skill is plain Markdown in the [Agent Skills](https://agentskills.io) format.
 
-**From the MCP server:** Claude loads the skill from the server once it is connected (see below), nothing to install: in chats on claude.ai and in Claude Desktop (neither app lists it as of November 2026), and in Claude Code 2.1.331 or later. That edition works through the server's tools, so it needs no key of its own. The tools cannot create scheduled jobs; you create those in the app. Skills from MCP servers are in public beta at Anthropic, on by default on the Pro, Max and Ultra plans; on a Team plan, an Owner turns on **Skills over MCP** first. Where they do not load, for example in `claude -p` or from a connector in the Code tab of Claude Desktop, use the plugin or the folder.
+**From the MCP server:** Claude loads the skill from the server once it is connected (see below), nothing to install: in chats on claude.ai and in Claude Desktop (neither app lists it as of November 2026), and in Claude Code 2.1.331 or later. That edition works through the server's tools, so it needs no key of its own. It creates scheduled jobs too; you copy their ping URLs from the app, because the tools never show them. Skills from MCP servers are in public beta at Anthropic, on by default on the Pro, Max and Ultra plans; on a Team plan, an Owner turns on **Skills over MCP** first. Where they do not load, for example in `claude -p` or from a connector in the Code tab of Claude Desktop, use the plugin or the folder.
 
 ## Connect the MCP server
 
@@ -68,24 +68,21 @@ Cursor (`.cursor/mcp.json`):
 }
 ```
 
-VS Code (`.vscode/mcp.json`):
+VS Code: [add upfour to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522up4%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapp.upfour.io%252Fmcp%2522%257D), choose **Install** and sign in to upfour when VS Code asks. If it does not ask, run **MCP: List Servers**, choose **up4** and then **Authenticate**. With a key instead, add this to `.mcp.json` in the project folder (VS Code's older local sessions use `.vscode/mcp.json`, see the setup guide):
 
 ```json
 {
-  "inputs": [
-    { "type": "promptString", "id": "up4-key", "description": "upfour API key", "password": true }
-  ],
-  "servers": {
+  "mcpServers": {
     "up4": {
       "type": "http",
       "url": "https://app.upfour.io/mcp",
-      "headers": { "Authorization": "Bearer ${input:up4-key}" }
+      "headers": { "Authorization": "Bearer ${UP4_API_KEY}" }
     }
   }
 }
 ```
 
-The server lists only the tools your key may use. No tool deletes anything, publishes a status page update or notifies anyone.
+The server lists only the tools your key may use. No tool deletes anything, publishes a status page update, notifies anyone or shows the ping URL of a scheduled job.
 
 ## Documentation
 
